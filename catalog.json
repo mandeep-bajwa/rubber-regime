@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "rev": 9,
+  "rev": 10,
   "launcher": {
     "version": "1.1.0",
     "shell": 1,
@@ -102,22 +102,34 @@
         "code": "^[A-Z]{5}$",
         "hint": "Codes have five letters."
       },
-      "vendor": {
-        "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js": "vendor/three-r128.min.js"
-      },
+      "vendor": {},
       "art": {
         "path": "art/rubber-regime.jpg",
         "sha256": "e7df9eb2f18131a056d8997cafd9880a741f6559225e470f407dbd9a620dd758"
       },
-      "version": "1.0",
+      "version": "1.1",
       "package": {
-        "path": "packages/rubber-regime-1.0.zip",
-        "sha256": "347b6316ee524eae0c8c599682c814d793ca4ae58f7de3cc8407ae787899c0be",
-        "size": 255476
+        "path": "packages/rubber-regime-1.1.zip",
+        "sha256": "f9483647356eebd193cfeb2ce92e24f0e6fb26d96df9ddc5c0b64d0056a8c798",
+        "size": 311756
       },
       "added": "2026-12-25",
       "updated": "2026-12-25",
       "notes": [
+        {
+          "version": "1.1",
+          "date": "2026-12-25",
+          "items": [
+            "New settings: sound and music volume, mouse look speed, camera shake and graphics quality, all remembered",
+            "Mouse look comes back after you pause while driving a soldier or tank",
+            "Scrolling the map at the right edge of the screen now works",
+            "Paste a whole invite link into the code box and it finds the code",
+            "Solo games pause when you click away to another window",
+            "Rumble: hold Space to speed up a round once you are out, and a round nobody survives now says so",
+            "The war panel shows your army size, and fits shorter screens",
+            "Works fully offline"
+          ]
+        },
         {
           "version": "1.0",
           "date": "2026-12-25",
