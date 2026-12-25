@@ -38,7 +38,7 @@ jobs:
           (Get-ItemProperty 'HKCU:/Software/Classes/cousinarcade/shell/open/command').'(default)'
       - name: Play every game with two launchers
         shell: bash
-        env: { OUT: 'shots' }
+        env: { OUT: 'shots', SIMPLE: '1' }
         run: node tests/smoke.mjs "$LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe"
       - name: Uninstall
         if: always()
@@ -67,7 +67,7 @@ jobs:
           file "app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
           spctl -a -vv "app/Cousin Arcade.app" || true
       - name: Play every game with two launchers
-        env: { OUT: 'shots' }
+        env: { OUT: 'shots', SIMPLE: '1' }
         run: node tests/smoke.mjs "$PWD/app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
       - uses: actions/upload-artifact@v4
         if: always()
