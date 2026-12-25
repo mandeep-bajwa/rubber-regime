@@ -21,11 +21,13 @@ const Net = {
   },
   async join(code, name) {
     code = String(code).toUpperCase().replace(/[^A-Z]/g, ''); if (code.length !== 5) throw new Error('The room code is five letters.'); this.leave(true); await this.lib(); this.last = [code, name];
-    await new Promise((ok, no) => {
-      const p = this.mk(); this.peer = p; let up = false; const fail = t => { if (up) return; up = true; clearTimeout(to); p.destroy(); if (this.peer === p) this.peer = null; no(new Error(t)); }, to = setTimeout(() => fail('Could not connect to the host. If it keeps failing, try a different Wi-Fi or a phone hotspot.'), 20000);
-      p.on('error', e => fail(e.type === 'peer-unavailable' ? 'No room with that code. Check it with the host.' : 'Connection problem. Try again.'));
-      p.on('open', () => { const c = this.conn = p.connect('rubber-regime-' + code, { reliable: true, serialization: 'raw' }); c.on('open', () => c.send(JSON.stringify({ m: 'hi', name: this.clean(name), cid: this.cid() }))); c.on('data', d => { this.seen = performance.now(); if (typeof d !== 'string') { const m = G.mode; if (m && m.client && m.read && new DataView(d).getUint8(0) === (m instanceof War ? 1 : 2)) m.read(d); return; } let m; try { m = JSON.parse(d); } catch (e) { return; } if (m.m === 'full') return fail('That room is full. It holds seven players.'); if (!up && m.m === 'lobby') { up = true; clearTimeout(to); Object.assign(this, { on: true, host: false, code }); ok(); } this.fromHost(m); }); c.on('close', () => { if (up && this.conn === c) this.lost(); else fail('The host closed the connection.'); }); });
+    /* reaching the connection service and reaching the host each get their own time, and a slow first go is tried once more */
+    const knock = () => new Promise((ok, no) => {
+      const p = this.mk(); this.peer = p; let up = false; const fail = (t, slow) => { if (up) return; up = true; clearTimeout(to); p.destroy(); if (this.peer === p) this.peer = null; no(Object.assign(new Error(t), { slow })); }; let to = setTimeout(() => fail('Could not reach the connection service. Try again in a moment.', 1), 20000);
+      p.on('error', e => fail(e.type === 'peer-unavailable' ? 'No room with that code. Check it with the host.' : 'Connection problem. Try again.', e.type !== 'peer-unavailable'));
+      p.on('open', () => { clearTimeout(to); to = setTimeout(() => fail('Could not connect to the host. If it keeps failing, try a different Wi-Fi or a phone hotspot.', 1), 25000); const c = this.conn = p.connect('rubber-regime-' + code, { reliable: true, serialization: 'raw' }); c.on('open', () => c.send(JSON.stringify({ m: 'hi', name: this.clean(name), cid: this.cid() }))); c.on('data', d => { this.seen = performance.now(); if (typeof d !== 'string') { const m = G.mode; if (m && m.client && m.read && new DataView(d).getUint8(0) === (m instanceof War ? 1 : 2)) m.read(d); return; } let m; try { m = JSON.parse(d); } catch (e) { return; } if (m.m === 'full') return fail('That room is full. It holds seven players.'); if (!up && m.m === 'lobby') { up = true; clearTimeout(to); Object.assign(this, { on: true, host: false, code }); ok(); } this.fromHost(m); }); c.on('close', () => { if (up && this.conn === c) this.lost(); else fail('The host closed the connection.'); }); });
     });
+    const me = this.last; try { await knock(); } catch (e) { if (!e.slow || this.last !== me) throw e; Lobby.err('Still connecting...'); await knock(); }
   },
   accept(c) {
     let p = null; c.on('data', d => {

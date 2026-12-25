@@ -2,7 +2,7 @@ name: Arcade
 on:
   push:
     branches: [arcade]
-    paths: ['launcher/**', 'build/**', 'tools/build.mjs', 'tests/**', '.github/workflows/arcade.yml']
+    paths: ['launcher/**', 'build/**', 'tools/build.mjs', 'tests/smoke.mjs', 'tests/modes.mjs', 'tests/cdp.mjs', 'tests/games.mjs', '.github/workflows/arcade.yml']
 permissions: { contents: read }
 concurrency: { group: arcade, cancel-in-progress: true }
 jobs:

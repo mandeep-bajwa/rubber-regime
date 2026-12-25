@@ -10,7 +10,7 @@ for (const id of ['cinderwake', 'rubber-regime']) { try { const g = await A.play
 for (const L of [A, B]) { const g = await L.play('Cinderwake', 'cinderwake'); await g.ev(`localStorage.setItem('cinderwake.opt','{"view":1,"q":2}')`); await L.closeGames(); const r = await L.play('Rubber Regime', 'rubber-regime'); await r.ev(`localStorage.setItem('rr-set','{"gfx":2}')`); await L.closeGames(); }
 for (const [id, G] of Object.entries(GAMES)) { let g, j; try {
   g = help(await A.play(G.name, id)); await wait(3500); const code = await G.host(g); ok(`${G.name}: room opened through the connection service`, !!code, code);
-  await B.pick(G.name); await B.join(code); j = help(await B.game(id)); await wait(3500); const seen = () => until(async () => (await g.text()).includes(JOIN) && (await j.text()).includes(HOST), 45000, 'players'); await G.join(j);
+  await B.pick(G.name); await B.join(code); j = help(await B.game(id)); await wait(3500); const seen = () => until(async () => (await g.text()).includes(JOIN) && (await j.text()).includes(HOST), 95000, 'players'); await G.join(j);
   ok(`${G.name}: both players see each other`, await seen().catch(async () => { console.log('      first try: ' + (await j.text()).replace(/\s+/g, ' ').slice(0, 260)); await G.join(j).catch(() => { }); return seen().catch(() => 0); }));
   if (G.start) await g.click(G.start); else await g.ev(`[...document.querySelectorAll('#lobby button')].filter(b=>b.offsetParent&&/start|begin|launch/i.test(b.innerText)).at(-1).click()`); await wait(9000);
   await g.shot(id + '-host'); await j.shot(id + '-join'); ok(`${G.name}: match running, no errors`, !g.errors.length && !j.errors.length, [...g.errors, ...j.errors].join(' ; '));

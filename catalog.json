@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "rev": 12,
+  "rev": 14,
   "launcher": {
     "version": "1.2.0",
     "shell": 1,
@@ -69,15 +69,22 @@
         "path": "art/cinderwake.jpg",
         "sha256": "5432b16f198b41e5e6411049cbdedd91961f5108bca8301ede6a21b53b4c0d9a"
       },
-      "version": "1.0",
+      "version": "1.1",
       "package": {
-        "path": "packages/cinderwake-1.0.zip",
-        "sha256": "1a1f612e4da3861b55a81f5c2863acf68144a57903f1a0da19891f4dc6d46f8b",
-        "size": 943968
+        "path": "packages/cinderwake-1.1.zip",
+        "sha256": "ea3468847b74f13e276c499599931f00e03ffa62d2210b1eb583fb251bfd8817",
+        "size": 944015
       },
       "added": "2026-12-25",
       "updated": "2026-12-25",
       "notes": [
+        {
+          "version": "1.1",
+          "date": "2026-12-25",
+          "items": [
+            "Joining a room is more patient on slow connections, and tries again by itself before giving up"
+          ]
+        },
         {
           "version": "1.0",
           "date": "2026-12-25",
@@ -106,15 +113,22 @@
         "path": "art/rubber-regime.jpg",
         "sha256": "d21b2bf104371e96ab3a4d2819c2097ac225bcd8795bbc151e786ff12d566ddd"
       },
-      "version": "1.1",
+      "version": "1.2",
       "package": {
-        "path": "packages/rubber-regime-1.1.zip",
-        "sha256": "f9483647356eebd193cfeb2ce92e24f0e6fb26d96df9ddc5c0b64d0056a8c798",
-        "size": 311756
+        "path": "packages/rubber-regime-1.2.zip",
+        "sha256": "b1d124479d02d9cd3cdfc51c8ad55b3ef04913dd7e4d7351921b175385b9966b",
+        "size": 311903
       },
       "added": "2026-12-25",
       "updated": "2026-12-25",
       "notes": [
+        {
+          "version": "1.2",
+          "date": "2026-12-25",
+          "items": [
+            "Joining a room is more patient on slow connections, and tries again by itself before giving up"
+          ]
+        },
         {
           "version": "1.1",
           "date": "2026-12-25",
