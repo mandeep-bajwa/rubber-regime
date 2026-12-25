@@ -1,18 +1,17 @@
 {
   "schema": 1,
-  "rev": 10,
+  "rev": 12,
   "launcher": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "shell": 1,
     "notes": [
-      "Arrow keys choose a game and Enter plays it",
-      "Closing a game while you host no longer freezes the launcher",
-      "Shows older update notes, and says when a game was updated"
+      "Long update notes scroll, so the cover picture always has room",
+      "The room box says which game a code is for"
     ],
     "package": {
-      "path": "packages/launcher-1.1.0.zip",
-      "sha256": "f0515154dd638a0f5e00dee4cb0c52dd6a202043aa93ffd816c11aabf1d2394e",
-      "size": 97194
+      "path": "packages/launcher-1.2.0.zip",
+      "sha256": "8fd8b993281e017b2d1903db5a0891438a0c794147ca44a04098cd0252527e4c",
+      "size": 97218
     }
   },
   "games": [
@@ -105,7 +104,7 @@
       "vendor": {},
       "art": {
         "path": "art/rubber-regime.jpg",
-        "sha256": "e7df9eb2f18131a056d8997cafd9880a741f6559225e470f407dbd9a620dd758"
+        "sha256": "d21b2bf104371e96ab3a4d2819c2097ac225bcd8795bbc151e786ff12d566ddd"
       },
       "version": "1.1",
       "package": {

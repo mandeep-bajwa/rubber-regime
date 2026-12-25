@@ -15,6 +15,7 @@ const easy = g => simple ? g.ev(`(()=>{const b=document.querySelector('#optL [da
 const run = { };
 
 run['rubber-regime'] = async () => {
+  if (simple) for (const L of [A, B]) { const r = await L.play('Rubber Regime', 'rubber-regime'); await r.ev(`localStorage.setItem('rr-set','{"gfx":2}')`); await L.closeGames(); }
   const g = help(await A.play('Rubber Regime', 'rubber-regime')); await wait(2500);
   for (const d of [0, 1, 2]) await T(`Rubber Regime, war, ${['Recruit', 'Sergeant', 'Commissar'][d]}`, async () => { await g.click(`#sDiff button:nth-child(${d + 1})`); await g.click('#goWar'); await wait(800); const r = await moves(g, 'G.mode.t'); await g.ev(`(()=>{const w=G.mode;w.cmd({c:'build',k:'gym'});w.cmd({c:'train',k:'lug'})})()`); await g.until(`G.mode.builds[0]&&G.mode.builds[0].t>0&&G.mode.q[0].hq.length>0`, 15000); clean(g); await g.ev('Menu.show()'); return r; });
   await T('Rubber Regime, driving a soldier', async () => { await g.click('#goWar'); await wait(700); await g.ev(`(()=>{const w=G.mode;w.jumpIn(w.units.find(u=>u.k==='bru'&&u.tm===0))})()`); await wait(500); await g.ev('$("pau").hidden||Menu.pause(false)'); const a = await g.ev('[G.mode.ctrl.x,G.mode.ctrl.z]'); await g.hold('KeyW', 'w', 2500); const b = await g.ev('G.mode.ctrl&&[G.mode.ctrl.x,G.mode.ctrl.z]'); if (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) < 1) throw new Error('did not move ' + JSON.stringify([a, b])); clean(g); await g.ev('Menu.show()'); });

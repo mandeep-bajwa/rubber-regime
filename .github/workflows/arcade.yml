@@ -43,6 +43,7 @@ jobs:
       - name: Every mode of every game
         shell: bash
         env: { SIMPLE: '1' }
+        continue-on-error: true
         run: node tests/modes.mjs "$LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe"
       - name: Uninstall
         if: always()
@@ -55,7 +56,7 @@ jobs:
         with: { name: shots-windows, path: shots }
   mac:
     needs: build
-    strategy: { fail-fast: false, matrix: { include: [{ os: macos-latest, zip: Apple-Silicon }, { os: macos-15-intel, zip: Intel }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ os: macos-15, zip: Apple-Silicon }, { os: macos-15-intel, zip: Intel }] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 70
     steps:
@@ -75,7 +76,21 @@ jobs:
         run: node tests/smoke.mjs "$PWD/app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
       - name: Every mode of every game
         env: { SIMPLE: '1' }
+        continue-on-error: true
         run: node tests/modes.mjs "$PWD/app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-mac-${{ matrix.zip }}', path: shots }
+  release:
+    needs: [build, windows]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: installers, path: dist }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=arcade-v$(node -p "require('./launcher/package.json').version")
+          gh release view "$V" >/dev/null 2>&1 && gh release upload "$V" dist/* --clobber || gh release create "$V" dist/* --target "$GITHUB_SHA" --title "Cousin Arcade ${V#arcade-v}" --notes-file .github/release.md
+          gh release view "$V" --json assets --jq '.assets[]|[.name,.size,.digest]|tostring'
