@@ -13,7 +13,7 @@ class Page {
   key(code, key, down) { return this.send('Input.dispatchKeyEvent', { type: down ? 'keyDown' : 'keyUp', code, key, windowsVirtualKeyCode: key.length === 1 ? key.toUpperCase().charCodeAt(0) : 32 }); }
   async hold(code, key, ms) { await this.key(code, key, true); await wait(ms); await this.key(code, key, false); }
   async shot(n) { try { const r = await this.send('Page.captureScreenshot', { format: 'jpeg', quality: 70 }); fs.writeFileSync(path.join(out, n + '.jpg'), Buffer.from(r.data, 'base64')); } catch (e) { console.log('   (no picture: ' + e.message + ')'); } }
-  async close() { try { await this.send('Page.close'); } catch { } }
+  async close() { try { await this.ev(`Event.prototype.preventDefault=()=>{}`); await this.send('Page.close'); } catch { } }
 }
 let port = 9400;
 export class Launcher {
@@ -30,5 +30,7 @@ export class Launcher {
   async play(name, id) { await this.pick(name); await wait(300); await this.ui.click('#play'); return this.game(id); }
   async game(id) { const g = await this.page(u => u.startsWith(`https://mandeep-bajwa.github.io/${id}/`), 45000, id); await until(() => g.ev(`document.readyState==='complete'`), 60000, id + ' load'); return g; }
   async join(text) { await this.ui.fill('#code', text); await this.ui.click('#join button'); }
+  // close every open game
+  async closeGames() { try { for (const t of await this.list()) if (!t.url.startsWith('file:')) { const p = this.pages.get(t.id); p ? await p.close() : await fetch(`http://127.0.0.1:${this.port}/json/close/${t.id}`); } } catch { } await wait(1200); }
   async stop() { if (!this.p) return; try { for (const t of await this.list()) if (!t.url.startsWith('file:')) await this.pages.get(t.id)?.close(); await this.ui.close(); } catch { } const p = this.p; await Promise.race([new Promise(r => p.exitCode !== null ? r() : p.on('exit', r)), wait(6000)]); if (p.exitCode === null) p.kill(); await wait(800); }
 }

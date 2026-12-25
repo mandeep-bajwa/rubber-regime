@@ -1,16 +1,18 @@
 {
   "schema": 1,
-  "rev": 8,
+  "rev": 9,
   "launcher": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "shell": 1,
     "notes": [
-      "First release"
+      "Arrow keys choose a game and Enter plays it",
+      "Closing a game while you host no longer freezes the launcher",
+      "Shows older update notes, and says when a game was updated"
     ],
     "package": {
-      "path": "packages/launcher-1.0.0.zip",
-      "sha256": "23931bd2e5a44026b7de82fc4f582696b77294d4d0a4d6fcdd7cb3105a912ce8",
-      "size": 96634
+      "path": "packages/launcher-1.1.0.zip",
+      "sha256": "f0515154dd638a0f5e00dee4cb0c52dd6a202043aa93ffd816c11aabf1d2394e",
+      "size": 97194
     }
   },
   "games": [

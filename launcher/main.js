@@ -35,8 +35,10 @@ function menu() {
 /* ----- the launcher window ----- */
 function showUi() {
   if (!app.isReady()) return; if (ui) { if (ui.isMinimized()) ui.restore(); ui.show(); return ui.focus(); }
-  ui = new BrowserWindow({ width: 1180, height: 760, minWidth: 900, minHeight: 600, title: 'Cousin Arcade', backgroundColor: '#221650', show: false, icon: MAC ? undefined : path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, spellcheck: false } });
-  ui.once('ready-to-show', () => ui.show());  ui.on('closed', () => ui = null);
+  const S = store.state, area = screen.getPrimaryDisplay().workAreaSize, size = S.size || {}; ui = new BrowserWindow({ width: Math.max(900, Math.min(size.w || 1180, area.width)), height: Math.max(600, Math.min(size.h || 760, area.height)), minWidth: 900, minHeight: 600, title: 'Cousin Arcade', backgroundColor: '#221650', show: false, icon: MAC ? undefined : path.join(__dirname, 'icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true, contextIsolation: true, spellcheck: false } });
+  ui.once('ready-to-show', () => ui.show());  ui.on('closed', () => ui = null); ui.on('close', () => { if (!ui.isMaximized()) { const [w, h] = ui.getSize(); S.size = { w, h }; store.save(); } });
+  // The first time a new launcher opens, say so.
+  ui.webContents.once('did-finish-load', () => { if (S.ran ? ARCADE.newer(ARCADE.version, S.ran) : ARCADE.version !== ARCADE.builtIn) setTimeout(() => ui && ui.webContents.send('say', `Launcher updated to ${ARCADE.version}`), 700); if (S.ran !== ARCADE.version) { S.ran = ARCADE.version; store.save(); } });
   ui.on('focus', () => { if (store && Date.now() - store.checked > 60e3) store.refresh(); });
   ui.webContents.on('will-navigate', e => e.preventDefault()); ui.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   ui.loadFile(path.join(__dirname, 'ui', 'index.html'));
@@ -107,7 +109,8 @@ async function play(id, code) {
   const wc = win.webContents, web = u => /^https:\/\//.test(u) && shell.openExternal(u);
   wc.on('before-input-event', (e, k) => { if (k.type === 'keyDown' && k.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); } });
   wc.on('will-navigate', (e, u) => { if (!u.startsWith(i.base)) { e.preventDefault(); web(u); } }); wc.setWindowOpenHandler(({ url }) => { web(url); return { action: 'deny' }; });
-  wc.on('will-prevent-unload', e => { if (dialog.showMessageBoxSync(win, { type: 'question', buttons: ['Keep playing', 'Close game'], defaultId: 0, cancelId: 0, message: `Close ${now.name}?`, detail: 'You are in an online game. Closing it may end the match for everyone else.' }) === 1) e.preventDefault(); });
+  // Ask without freezing: the game, and everyone connected to it, keeps going while the question is open.
+  let asking = false; wc.on('will-prevent-unload', async () => { if (asking) return; asking = true; const r = await dialog.showMessageBox(win, { type: 'question', buttons: ['Keep playing', 'Close game'], defaultId: 0, cancelId: 0, message: `Close ${now.name}?`, detail: 'You are in an online game. Closing it may end the match for everyone else.' }); asking = false; if (r.response === 1 && !win.isDestroyed()) win.destroy(); });
   wc.on('render-process-gone', (_e, d) => { if (d.reason !== 'clean-exit' && !win.isDestroyed()) { win.destroy(); if (ui) ui.webContents.send('say', `${now.name} stopped unexpectedly. Press Play to start it again.`); } });
   const room = code && now.room ? now.room.link.replace('{code}', encodeURIComponent(code)) : '';
   win.loadURL(i.base + room).catch(() => { }); return {};

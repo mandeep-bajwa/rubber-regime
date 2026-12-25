@@ -20,10 +20,10 @@ function draw() {
   const p = $('play'), busy = g.busy != null; p.hidden = false; p.disabled = busy || starting === g.id;
   p.textContent = busy ? (g.installed ? 'Updating' : 'Getting it') : starting === g.id ? 'Starting' : g.running ? 'Back to game' : g.installed ? 'Play' : 'Get'; if (busy) { const i = mk('i'); i.style.width = g.busy * 100 + '%'; p.append(i); }
   $('state').textContent = g.error || (busy ? '' : g.stale ? 'An update will install when you press Play.' : g.players || '');
-  $('about').textContent = g.about || ''; const N = $('notes'); N.textContent = ''; const k = g.notes[0]; if (k && Array.isArray(k.items)) { N.append(mk('h3', '', 'New in ' + k.version)); const u = mk('ul'); k.items.forEach(x => u.append(mk('li', '', x))); N.append(u); }
+  $('about').textContent = g.about || ''; const N = $('notes'); N.textContent = ''; g.notes.slice(0, 4).forEach((k, i) => { if (!k || !Array.isArray(k.items)) return; N.append(mk('h3', '', (i ? 'Version ' : 'New in ') + k.version)); const u = mk('ul'); k.items.forEach(x => u.append(mk('li', '', x))); N.append(u); });
   const M = $('meta'); M.textContent = ''; M.append(mk('span', '', 'Version ' + (g.installed || g.version)), mk('span', '', mb(g.size))); if (g.minutes) M.append(mk('span', '', 'Played ' + (g.minutes < 60 ? g.minutes + ' min' : (g.minutes / 60).toFixed(1) + ' hours')));
   if (g.installed && !g.running && !busy) { const r = mk('button', '', 'Remove'); r.onclick = () => { if (r.dataset.sure) arcade.remove(g.id); else { r.dataset.sure = 1; r.textContent = 'Remove it? Saves stay on this computer'; } }; M.append(r); }
-  $('code').placeholder = 'Invite link or code'; shelfFoot();
+  $('code').placeholder = `Link, or ${g.name} code`; shelfFoot();
 }
 function shelfFoot() {
   $('lv').textContent = 'Launcher ' + V.version;
@@ -33,4 +33,7 @@ function shelfFoot() {
 async function go() { const g = cur(); if (!g || g.busy != null || starting) return; if (!g.installed) return arcade.install(g.id); starting = g.id; draw(); try { const r = await arcade.play(g.id); if (r && r.error) say(r.error); } finally { starting = null; draw(); } }
 $('play').onclick = go; $('check').onclick = () => arcade.refresh(); $('full').onchange = e => arcade.set('fullscreen', e.target.checked); $('launcherUp').onclick = async () => { const r = await arcade.getLauncher(); if (r && r.error) say(r.error); };
 $('join').onsubmit = async e => { e.preventDefault(); const t = $('code').value; if (!t.trim()) return say('Paste an invite link, or pick a game and type its room code.'); const r = await arcade.join(t, sel); if (r && r.error) say(r.error); else $('code').value = ''; };
-arcade.onSay(say); arcade.onView(v => { V = v; draw(); }); arcade.view().then(v => { V = v; draw(); });
+/* arrow keys walk the shelf, Enter plays */
+$('shelf').onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d && e.key !== 'Enter') return; e.preventDefault(); if (!d) return go(); const L = V.games, i = L.findIndex(g => g.id === sel), g = L[(i + d + L.length) % L.length]; sel = g.id; draw(); [...$('shelf').children].find(b => b.dataset.id === sel).focus(); arcade.seen(sel); };
+const compare = (a, b) => { if (!a) return; for (const g of b.games) { const o = a.games.find(x => x.id === g.id); if (o && o.installed && g.installed && o.installed !== g.installed) say(`${g.name} updated to ${g.version}`); } };
+arcade.onSay(say); arcade.onView(v => { compare(V, v); V = v; draw(); }); arcade.view().then(v => { V = v; draw(); });
