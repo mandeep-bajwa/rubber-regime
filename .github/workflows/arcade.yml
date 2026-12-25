@@ -40,11 +40,6 @@ jobs:
         shell: bash
         env: { OUT: 'shots' }
         run: node tests/smoke.mjs "$LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe"
-      - name: Every mode of every game
-        shell: bash
-        env: { SIMPLE: '1' }
-        continue-on-error: true
-        run: node tests/modes.mjs "$LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe"
       - name: Uninstall
         if: always()
         shell: pwsh
@@ -74,13 +69,25 @@ jobs:
       - name: Play every game with two launchers
         env: { OUT: 'shots' }
         run: node tests/smoke.mjs "$PWD/app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
-      - name: Every mode of every game
-        env: { SIMPLE: '1' }
-        continue-on-error: true
-        run: node tests/modes.mjs "$PWD/app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-mac-${{ matrix.zip }}', path: shots }
+  modes:
+    needs: build
+    strategy: { fail-fast: false, matrix: { game: [rubber-regime, thawbreakers, cousin-crossfire, cinderwake] } }
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: installers, path: dist }
+      - shell: pwsh
+        run: Start-Process -Wait dist/Cousin-Arcade-Windows-Setup.exe -ArgumentList /S
+      - shell: bash
+        env: { SIMPLE: '1' }
+        run: node tests/modes.mjs "$LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe" ${{ matrix.game }}
   release:
     needs: [build, windows]
     runs-on: ubuntu-latest
