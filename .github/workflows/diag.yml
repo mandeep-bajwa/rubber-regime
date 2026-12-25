@@ -1,5 +1,5 @@
 name: Join timing
-on: { push: { branches: [arcade], paths: ['.github/workflows/diag.yml'] } }
+on: { push: { branches: [arcade], paths: ['tests/diag.mjs', '.github/workflows/diag.yml'] } }
 permissions: { contents: read }
 jobs:
   windows:

@@ -5,8 +5,9 @@ const MAC = process.platform === 'darwin', SCHEME = 'cousinarcade';
 
 app.setAppUserModelId('com.mandeepbajwa.cousinarcade');
 app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('force_high_performance_gpu');
+// A game hosting friends has to keep running while another window covers it (second name).
 // Lets players in the same house find each other directly instead of going out through the internet and back.
-app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns');
+app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns,CalculateNativeWinOcclusion');
 
 let ui = null, store = null, pending = null; const open = new Map(), roots = new Map(), ready = new Set();
 start();

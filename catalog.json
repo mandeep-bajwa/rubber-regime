@@ -1,17 +1,16 @@
 {
   "schema": 1,
-  "rev": 14,
+  "rev": 16,
   "launcher": {
-    "version": "1.2.0",
+    "version": "1.3.0",
     "shell": 1,
     "notes": [
-      "Long update notes scroll, so the cover picture always has room",
-      "The room box says which game a code is for"
+      "A game you host keeps running even when another window covers it"
     ],
     "package": {
-      "path": "packages/launcher-1.2.0.zip",
-      "sha256": "8fd8b993281e017b2d1903db5a0891438a0c794147ca44a04098cd0252527e4c",
-      "size": 97218
+      "path": "packages/launcher-1.3.0.zip",
+      "sha256": "38e7016242c913c938d096a273e5e3b6a6cbae3e19992c550ec1555965bd2f99",
+      "size": 97283
     }
   },
   "games": [
@@ -69,15 +68,22 @@
         "path": "art/cinderwake.jpg",
         "sha256": "5432b16f198b41e5e6411049cbdedd91961f5108bca8301ede6a21b53b4c0d9a"
       },
-      "version": "1.1",
+      "version": "1.2",
       "package": {
-        "path": "packages/cinderwake-1.1.zip",
-        "sha256": "ea3468847b74f13e276c499599931f00e03ffa62d2210b1eb583fb251bfd8817",
-        "size": 944015
+        "path": "packages/cinderwake-1.2.zip",
+        "sha256": "c1a67bf5bcf0fc8e34ddd72b29494e202f7b454ff8cdfad1255b790367eb855d",
+        "size": 944017
       },
       "added": "2026-12-25",
       "updated": "2026-12-25",
       "notes": [
+        {
+          "version": "1.2",
+          "date": "2026-12-25",
+          "items": [
+            "A slow connection is no longer dropped the moment it finally gets through"
+          ]
+        },
         {
           "version": "1.1",
           "date": "2026-12-25",
