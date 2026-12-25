@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "rev": 8,
+  "launcher": {
+    "version": "1.0.0",
+    "shell": 1,
+    "notes": [
+      "First release"
+    ],
+    "package": {
+      "path": "packages/launcher-1.0.0.zip",
+      "sha256": "23931bd2e5a44026b7de82fc4f582696b77294d4d0a4d6fcdd7cb3105a912ce8",
+      "size": 96634
+    }
+  },
+  "games": [
+    {
+      "id": "cousin-crossfire",
+      "name": "Cousin Crossfire",
+      "tagline": "Mind the wind, fire for effect, no crying.",
+      "about": "Turn based tank artillery for the family. Pull back like a slingshot, buy gear between rounds, and settle things on ice, sand and moon rock.\n\nTo play online, press Online, make a table and send the link or code. If the host leaves, another player takes over.",
+      "players": "1 to 6 players, online or on this computer",
+      "color": "#8fc3cf",
+      "ink": "#12303a",
+      "base": "https://mandeep-bajwa.github.io/cousin-crossfire/",
+      "room": {
+        "link": "#{code}",
+        "code": "^[A-Z2-9]{5}$",
+        "hint": "Codes have five characters."
+      },
+      "art": {
+        "path": "art/cousin-crossfire.jpg",
+        "sha256": "74b8a6dc86270d0d7572fadaf814cb349ea890fcb87e61e5145ca74e309ee2e8"
+      },
+      "version": "1.0",
+      "package": {
+        "path": "packages/cousin-crossfire-1.0.zip",
+        "sha256": "72b39c0ae66fad23a4c05f9fa3a127a50d7e8d80e6d826123e4330170489efa2",
+        "size": 86315
+      },
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "notes": [
+        {
+          "version": "1.0",
+          "date": "2026-12-25",
+          "items": [
+            "First version in the launcher"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinderwake",
+      "name": "Cinderwake",
+      "tagline": "The planet burned until its crust turned to glass. Two armies came to dig it up.",
+      "about": "Build a base, lead an army, or take over any unit yourself. Campaign, skirmish, and Galaxy Conquest, where friends fight the computer for a whole galaxy.\n\nTo play online, press Play online and send the room code. If the host leaves mid game, another player takes over.",
+      "players": "1 to 8 players online",
+      "color": "#e8743b",
+      "ink": "#2b1016",
+      "base": "https://mandeep-bajwa.github.io/cinderwake/",
+      "room": {
+        "link": "?room={code}",
+        "code": "^[A-Z0-9]{4}$",
+        "hint": "Codes have four characters."
+      },
+      "art": {
+        "path": "art/cinderwake.jpg",
+        "sha256": "5432b16f198b41e5e6411049cbdedd91961f5108bca8301ede6a21b53b4c0d9a"
+      },
+      "version": "1.0",
+      "package": {
+        "path": "packages/cinderwake-1.0.zip",
+        "sha256": "1a1f612e4da3861b55a81f5c2863acf68144a57903f1a0da19891f4dc6d46f8b",
+        "size": 943968
+      },
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "notes": [
+        {
+          "version": "1.0",
+          "date": "2026-12-25",
+          "items": [
+            "First version in the launcher"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rubber-regime",
+      "name": "Rubber Regime",
+      "tagline": "Floppy soldiers, real bases, and a highway where punching is allowed.",
+      "about": "War: build a base, then climb into any soldier and throw the enemy off the island. Rumble: last one on the platform wins. Highway: a motorcycle race with fists, kicks and clubs.\n\nTo play online, type your name, press Host a room and send the link or code. The host has to stay in the game.",
+      "players": "1 to 7 players online, 2 on one keyboard",
+      "color": "#ff5a43",
+      "ink": "#2a1836",
+      "base": "https://mandeep-bajwa.github.io/rubber-regime/",
+      "room": {
+        "link": "?room={code}",
+        "code": "^[A-Z]{5}$",
+        "hint": "Codes have five letters."
+      },
+      "vendor": {
+        "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js": "vendor/three-r128.min.js"
+      },
+      "art": {
+        "path": "art/rubber-regime.jpg",
+        "sha256": "e7df9eb2f18131a056d8997cafd9880a741f6559225e470f407dbd9a620dd758"
+      },
+      "version": "1.0",
+      "package": {
+        "path": "packages/rubber-regime-1.0.zip",
+        "sha256": "347b6316ee524eae0c8c599682c814d793ca4ae58f7de3cc8407ae787899c0be",
+        "size": 255476
+      },
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "notes": [
+        {
+          "version": "1.0",
+          "date": "2026-12-25",
+          "items": [
+            "First version in the launcher"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thawbreakers",
+      "name": "Thawbreakers",
+      "tagline": "Melt the floor. Grab the embers. Climb out before the cold gets you.",
+      "about": "Fifty co-op levels in five places, then endless ones. Ember Rush is a scramble for loot, and in Frostbite one of you hunts the rest.\n\nTo play online, press Host a room and send the link or code. The host has to stay in the game.",
+      "players": "1 to 6 players, online or on this computer",
+      "color": "#ffb03a",
+      "ink": "#141a44",
+      "base": "https://mandeep-bajwa.github.io/thawbreakers/",
+      "room": {
+        "link": "#{code}",
+        "code": "^[A-Z]{5}$",
+        "hint": "Codes have five letters."
+      },
+      "art": {
+        "path": "art/thawbreakers.jpg",
+        "sha256": "369fee9eb6f2be1f8dafffafa72f23bf4690a1a244dee48b2410946a63cc0f19"
+      },
+      "version": "1.0",
+      "package": {
+        "path": "packages/thawbreakers-1.0.zip",
+        "sha256": "716c8af33732111dab3d1e271b67b342f7e7d6471a0367d3eb86b77828ea3d5e",
+        "size": 81684
+      },
+      "added": "2026-12-25",
+      "updated": "2026-12-25",
+      "notes": [
+        {
+          "version": "1.0",
+          "date": "2026-12-25",
+          "items": [
+            "First version in the launcher"
+          ]
+        }
+      ]
+    }
+  ]
+}

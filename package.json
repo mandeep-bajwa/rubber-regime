@@ -1,0 +1,2 @@
+{ "name": "cousin-arcade", "private": true, "type": "module", "scripts": { "ship": "node tools/ship.mjs", "build": "node tools/build.mjs" },
+  "devDependencies": { "@electron/fuses": "^2.0.0", "@electron/packager": "^18.0.0", "electron": "^45.8.2", "fflate": "^0.8.2" } }

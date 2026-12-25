@@ -1,0 +1,74 @@
+name: Arcade
+on:
+  push:
+    branches: [arcade]
+    paths: ['launcher/**', 'build/**', 'tools/build.mjs', 'tests/**', '.github/workflows/arcade.yml']
+permissions: { contents: read }
+concurrency: { group: arcade, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+      - run: |
+          curl -sSL https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz | tar xz
+          RCODESIGN=$PWD/apple-codesign-0.29.0-x86_64-unknown-linux-musl/rcodesign node tools/build.mjs
+          cd dist && sha256sum * && ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: installers, path: dist, compression-level: 0 }
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: installers, path: dist }
+      - name: Install
+        shell: pwsh
+        run: |
+          Start-Process -Wait dist/Cousin-Arcade-Windows-Setup.exe -ArgumentList /S
+          Get-Item "$env:LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe", "$env:USERPROFILE/Desktop/Cousin Arcade.lnk", "$env:APPDATA/Microsoft/Windows/Start Menu/Programs/Cousin Arcade.lnk"
+          (Get-ItemProperty 'HKCU:/Software/Classes/cousinarcade/shell/open/command').'(default)'
+      - name: Play every game with two launchers
+        shell: bash
+        env: { OUT: 'shots' }
+        run: node tests/smoke.mjs "$LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe"
+      - name: Uninstall
+        if: always()
+        shell: pwsh
+        run: |
+          Start-Process -Wait "$env:LOCALAPPDATA/Programs/Cousin Arcade/Uninstall.exe" -ArgumentList /S; Start-Sleep 5
+          if (Test-Path "$env:LOCALAPPDATA/Programs/Cousin Arcade/Cousin Arcade.exe") { throw 'Still installed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots-windows, path: shots }
+  mac:
+    needs: build
+    strategy: { fail-fast: false, matrix: { include: [{ os: macos-latest, zip: Apple-Silicon }, { os: macos-15-intel, zip: Intel }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: installers, path: dist }
+      - name: Unpack and check the signature
+        run: |
+          mkdir app && ditto -xk dist/Cousin-Arcade-Mac-${{ matrix.zip }}.zip app
+          codesign --verify --deep --strict --verbose=2 "app/Cousin Arcade.app"
+          file "app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
+          spctl -a -vv "app/Cousin Arcade.app" || true
+      - name: Play every game with two launchers
+        env: { OUT: 'shots' }
+        run: node tests/smoke.mjs "$PWD/app/Cousin Arcade.app/Contents/MacOS/Cousin Arcade"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-mac-${{ matrix.zip }}', path: shots }

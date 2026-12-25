@@ -1,0 +1,42 @@
+@font-face{font-family:Bungee;src:url(fonts/bungee.woff2)}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:300 900}
+:root{--carpet:#221650;--deep:#170e3a;--pale:#efeaff;--dim:#b9aee6;--teal:#2fd0c0;--pink:#ff5fa2;--sun:#ffc93c;--c:#ffc93c;--ink:#221650;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--carpet);color:var(--pale);font:500 15px/1.5 Figtree,system-ui,sans-serif;user-select:none}
+body{display:grid;grid-template-columns:336px 1fr}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+/* The carpet: every arcade had one. */
+aside{display:flex;flex-direction:column;height:100vh;position:relative;z-index:2;background:var(--carpet) url(carpet.svg) 0 0/280px}
+h1{font:400 27px/1 Bungee,sans-serif;margin:0;padding:26px 24px 20px;color:var(--sun);background:linear-gradient(var(--carpet) 78%,transparent)}
+nav{flex:1;overflow-y:auto;overflow-x:visible;padding:4px 0 16px;scrollbar-width:thin;scrollbar-color:#5a48a8 transparent}
+/* Games are cartridge spines on a shelf; the chosen one is pulled out toward the screen. */
+.sp{display:flex;align-items:center;gap:10px;width:calc(100% - 44px);height:62px;margin:0 0 7px;padding:0 14px 0 24px;text-align:left;background:var(--g);color:var(--gi);border-radius:0 7px 7px 0;position:relative;transition:width .16s ease-out}
+.sp::before{content:"";position:absolute;left:9px;top:9px;bottom:9px;width:4px;background:var(--gi);opacity:.35}
+.sp b{font:400 17px/1.05 Bungee,sans-serif;flex:1}
+.sp small{font-weight:700;font-size:12.5px;white-space:nowrap}
+.sp[aria-current=true]{width:100%;border-radius:0}
+.sp:not([aria-current=true]):hover{width:calc(100% - 30px)}
+.sp.out{background:var(--deep);color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}
+form{padding:14px 24px 12px;background:var(--deep)}form label{font-weight:700}
+form div{display:flex;margin-top:6px}form input{flex:1;height:42px;padding:0 12px;background:#fff;color:#221650;border:0;border-radius:6px 0 0 6px;user-select:text}
+form input::placeholder{color:#6d62a0}form button{height:42px;padding:0 18px;font-weight:800;background:var(--teal);color:#10312e;border-radius:0 6px 6px 0}
+footer{display:flex;flex-direction:column;gap:4px;padding:4px 24px 16px;background:var(--deep);font-size:13.5px;color:var(--dim)}
+footer button{background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#6a5ab0}footer label{cursor:pointer}footer input{accent-color:var(--teal);vertical-align:-2px;margin:0 6px 0 0}
+main{position:relative;height:100vh;overflow:hidden;background:#000}
+#art{position:absolute;inset:0 0 200px;background:center/cover}
+#card{position:absolute;left:0;right:0;bottom:0;max-height:74vh;padding:24px 32px 18px;background:var(--c);color:var(--ink);display:flex;flex-direction:column}
+#card h2{font:400 clamp(34px,4.6vw,60px)/.95 Bungee,sans-serif;margin:0;text-wrap:balance}
+#tag{font-size:18px;font-weight:600;margin:8px 0 16px;max-width:60ch}
+#act{display:flex;align-items:center;gap:18px;min-height:58px}
+#play{position:relative;overflow:hidden;min-width:190px;height:58px;padding:0 30px;background:var(--ink);color:var(--c);font:400 23px/1 Bungee,sans-serif;border-radius:8px}
+#play:not(:disabled):hover{filter:brightness(1.25)}#play:not(:disabled):active{transform:translateY(2px)}#play:disabled{cursor:default}
+#play i{position:absolute;left:0;bottom:0;height:6px;background:var(--c);opacity:.8}
+#state{font-weight:600;max-width:46ch}
+#more{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;margin-top:18px;overflow-y:auto}
+#about{margin:0;max-width:60ch;white-space:pre-line}#notes h3{font-size:15px;font-weight:800;margin:0 0 4px}#notes ul{margin:0;padding-left:18px}#notes:empty{display:none}
+#meta{margin:14px 0 0;font-size:13.5px;font-weight:600;display:flex;gap:20px;flex-wrap:wrap}#meta button{background:none;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+#launcherUp{position:absolute;top:20px;right:20px;z-index:2;padding:10px 16px;font-weight:700;background:var(--sun);color:#221650;border-radius:6px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9;max-width:560px;padding:12px 20px;background:#fff;color:#221650;font-weight:600;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

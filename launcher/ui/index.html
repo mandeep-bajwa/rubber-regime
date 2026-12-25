@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cousin Arcade</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' file: data:">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+  <h1>Cousin Arcade</h1>
+  <nav id="shelf" aria-label="Games"></nav>
+  <form id="join"><label for="code">Join a room</label><div><input id="code" placeholder="Invite link or code" autocomplete="off" spellcheck="false"><button>Join</button></div></form>
+  <footer><button id="check"></button><label><input type="checkbox" id="full"> Open games full screen</label><span id="lv"></span></footer>
+</aside>
+<main id="stage">
+  <div id="art"></div>
+  <button id="launcherUp" hidden></button>
+  <section id="card">
+    <h2 id="name"></h2><p id="tag"></p>
+    <div id="act"><button id="play"></button><span id="state" role="status"></span></div>
+    <div id="more"><p id="about"></p><div id="notes"></div></div>
+    <p id="meta"></p>
+  </section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script src="app.js"></script>
+</body></html>

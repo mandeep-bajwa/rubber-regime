@@ -1,0 +1,8 @@
+{
+  "name": "cousin-arcade",
+  "productName": "Cousin Arcade",
+  "version": "1.0.0",
+  "description": "The cousins' game launcher",
+  "author": "Mandeep Bajwa",
+  "main": "boot.js"
+}
